@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BATTLE ARENA | Live Match</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/game.css" />
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+
+  <!-- Live Gameplay HUD -->
+  <div class="hud-layer">
+    <div class="hud-top">
+      <!-- Top-Left: Local Pilot Health, Shield, Special -->
+      <div class="hud-card vitals-card">
+        <div class="vitals-header">
+          <span class="pilot-name" id="hud-pilot-name">Pilot</span>
+          <span class="badge badge-ready" id="hud-score-badge">0 PTS</span>
+        </div>
+
+        <div class="stat-row">
+          <span>HEALTH</span>
+          <span id="hud-hp-text">100 / 100</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill hp-fill" id="hud-hp-bar" style="width: 100%;"></div>
+        </div>
+
+        <div class="stat-row">
+          <span>SHIELD</span>
+          <span id="hud-shield-text">0</span>
+        </div>
+        <div class="bar-track" style="height: 8px;">
+          <div class="bar-fill shield-fill" id="hud-shield-bar" style="width: 0%;"></div>
+        </div>
+
+        <div class="stat-row">
+          <span id="hud-special-label">SPECIAL [SPACE]</span>
+          <span id="hud-special-text" style="color: var(--neon-green);">READY</span>
+        </div>
+        <div class="bar-track" style="height: 7px;">
+          <div class="bar-fill special-fill" id="hud-special-bar" style="width: 100%;"></div>
+        </div>
+
+        <div class="buff-tags" id="hud-buffs"></div>
+      </div>
+
+      <!-- Top-Center: Match Countdown -->
+      <div class="hud-card timer-card">
+        <div class="timer-value" id="hud-timer">02:00</div>
+        <div class="timer-meta">
+          <span id="hud-room-code">------</span>
+          <span id="hud-ping">-- ms</span>
+        </div>
+      </div>
+
+      <!-- Top-Right: Controls, Scoreboard, Minimap -->
+      <div class="hud-right">
+        <div class="hud-actions">
+          <button id="mute-btn" class="icon-btn" type="button" title="Toggle Sound (M)">Sound: ON</button>
+          <button id="pause-btn" class="icon-btn" type="button" title="Pause / Settings (Esc)">Menu [Esc]</button>
+        </div>
+
+        <div class="hud-card scoreboard-card">
+          <div style="font-family: var(--font-display); font-size: 0.74rem; color: var(--neon-blue); letter-spacing: 1px; margin-bottom: 6px;">
+            LIVE SCOREBOARD
+          </div>
+          <div id="hud-scoreboard"></div>
+        </div>
+
+        <div class="hud-card minimap-card" id="minimap-wrap">
+          <canvas id="minimap-canvas" width="192" height="120"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="hud-bottom">
+      <div class="kill-feed" id="kill-feed"></div>
+    </div>
+  </div>
+
+  <!-- Respawn Banner -->
+  <div class="respawn-banner" id="respawn-banner">
+    <h3>SYSTEMS OFFLINE</h3>
+    <div id="respawn-timer-text" style="font-family: var(--font-ui); font-size: 1.1rem; color: #fff;">
+      Respawning in 3.0s...
+    </div>
+  </div>
+
+  <!-- Mobile Touch Controls -->
+  <div class="touch-controls" id="touch-controls">
+    <div class="touch-stick-zone" id="touch-stick">
+      <div class="touch-stick-knob" id="touch-knob"></div>
+    </div>
+    <div class="touch-action-btns">
+      <button class="touch-btn" id="touch-special-btn" type="button">SPECIAL</button>
+      <button class="touch-btn" id="touch-fire-btn" type="button" style="border-color: var(--neon-blue); background: rgba(0, 240, 255, 0.25);">FIRE</button>
+    </div>
+  </div>
+
+  <!-- Pause / Settings Modal -->
+  <div class="modal-backdrop" id="pause-modal">
+    <div class="modal-card">
+      <h2 class="section-title"><span class="accent">//</span> Tactical Menu &amp; Settings</h2>
+      <p style="margin: -8px 0 14px; font-size: 0.85rem; color: var(--text-muted);">
+        Real-time multiplayer match continues while this menu is open.
+      </p>
+
+      <div class="setting-row">
+        <span>Sound Effects</span>
+        <input type="checkbox" id="setting-sound" checked />
+      </div>
+      <div class="setting-row">
+        <span>Volume</span>
+        <input type="range" id="setting-volume" min="0" max="100" value="70" />
+      </div>
+      <div class="setting-row">
+        <span>High Glow &amp; Particles</span>
+        <input type="checkbox" id="setting-hq" checked />
+      </div>
+      <div class="setting-row">
+        <span>Screen Shake</span>
+        <input type="checkbox" id="setting-shake" checked />
+      </div>
+      <div class="setting-row" style="border-bottom: none;">
+        <span>Show Mini-Map</span>
+        <input type="checkbox" id="setting-minimap" checked />
+      </div>
+
+      <div class="btn-row" style="margin-top: 22px;">
+        <button id="resume-btn" class="btn btn-primary" type="button">Resume</button>
+        <button id="leave-match-btn" class="btn btn-danger" type="button">Leave Match</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Over / Winner Modal -->
+  <div class="modal-backdrop" id="gameover-modal">
+    <div class="modal-card" style="max-width: 620px;">
+      <div class="winner-banner">
+        <div style="font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; color: var(--neon-blue);">
+          Arena Match Complete
+        </div>
+        <h2 id="winner-title">Champion: ---</h2>
+        <div id="winner-subtitle" style="font-size: 0.9rem; color: var(--text-muted); margin-top: 4px;"></div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="leaderboard-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Pilot</th>
+              <th>Kills</th>
+              <th>Deaths</th>
+              <th>Score</th>
+            </tr>
+          </thead>
+          <tbody id="gameover-standings"></tbody>
+        </table>
+      </div>
+
+      <div class="btn-row" style="margin-top: 22px;">
+        <button id="rematch-btn" class="btn btn-primary" type="button">Rematch</button>
+        <button id="back-lobby-btn" class="btn btn-outline" type="button">Back to Lobby</button>
+      </div>
+      <div style="margin-top: 10px; text-align: center;">
+        <button id="home-btn" class="btn btn-danger" type="button" style="padding: 9px 18px; font-size: 0.78rem;">
+          Exit to Home
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/socket.js"></script>
+  <script src="/js/audio.js"></script>
+  <script src="/js/renderer.js"></script>
+  <script src="/js/game.js"></script>
+</body>
+</html>
