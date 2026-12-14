@@ -1,0 +1,30 @@
+{
+  "name": "battle-arena",
+  "version": "1.0.0",
+  "description": "BATTLE ARENA - Real-Time Multiplayer 2D Top-Down Browser Game powered by Node.js, Express, Socket.IO, HTML5 Canvas, and SQLite.",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node tests/multiplayer.test.js"
+  },
+  "keywords": [
+    "multiplayer",
+    "game",
+    "socket.io",
+    "canvas",
+    "express",
+    "battle-arena"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "socket.io-client": "^4.8.1"
+  }
+}
