@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BATTLE ARENA | Waiting Lobby</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="cyber-bg"></div>
+  <div class="cyber-grid"></div>
+
+  <main class="page-shell">
+    <!-- Top Lobby Header -->
+    <div class="panel panel-glow lobby-header-card">
+      <div>
+        <div style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); margin-bottom: 6px;">
+          Battle Arena Waiting Lobby
+        </div>
+        <div class="room-code-display">
+          <span class="room-code-value" id="room-code-text">------</span>
+          <button id="copy-code-btn" class="btn btn-outline" type="button" style="padding: 9px 14px; font-size: 0.78rem;">
+            Copy Code
+          </button>
+          <button id="copy-link-btn" class="btn btn-outline" type="button" style="padding: 9px 14px; font-size: 0.78rem;">
+            Copy Invite Link
+          </button>
+        </div>
+      </div>
+
+      <div class="status-pills">
+        <div class="pill">
+          <span class="pulse-dot" id="lobby-conn-dot"></span>
+          <span id="player-count-pill">0 / 4 Players</span>
+        </div>
+        <button id="leave-room-btn" class="btn btn-danger" type="button" style="padding: 10px 16px; font-size: 0.8rem;">
+          Leave Room
+        </button>
+      </div>
+    </div>
+
+    <div class="lobby-grid">
+      <!-- Left: 4 Player Slots & Controls -->
+      <div class="panel">
+        <h2 class="section-title"><span class="accent">//</span> Squad Roster</h2>
+        <div class="slots-grid" id="slots-grid">
+          <!-- 4 slots rendered dynamically -->
+        </div>
+
+        <!-- Avatar Switcher -->
+        <div style="margin-top: 20px;">
+          <label class="field-label">Switch Gladiator Class</label>
+          <div id="lobby-avatar-bar" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;"></div>
+        </div>
+
+        <!-- Match Duration (Host Editable) -->
+        <div style="margin-top: 18px;">
+          <label class="field-label">Match Duration <span id="host-only-note" style="font-weight: 400; text-transform: none;"></span></label>
+          <div class="duration-pills" id="duration-pills">
+            <button type="button" class="duration-btn" data-sec="90">90s Blitz</button>
+            <button type="button" class="duration-btn active" data-sec="120">2m Standard</button>
+            <button type="button" class="duration-btn" data-sec="180">3m Endurance</button>
+          </div>
+        </div>
+
+        <!-- Ready / Start Controls -->
+        <div class="btn-row" style="margin-top: 22px;">
+          <button id="ready-btn" class="btn btn-outline" type="button">
+            Ready Up
+          </button>
+          <button id="start-game-btn" class="btn btn-primary" type="button" disabled>
+            Start Match
+          </button>
+        </div>
+        <p id="start-hint" style="margin: 10px 0 0; font-size: 0.86rem; color: var(--text-muted); text-align: center;">
+          Waiting for players...
+        </p>
+      </div>
+
+      <!-- Right: Real-Time Lobby Chat & Events -->
+      <div class="panel">
+        <h2 class="section-title"><span class="accent">//</span> Comms &amp; Activity</h2>
+        <div class="chat-box">
+          <div class="chat-messages" id="chat-messages">
+            <div class="chat-line system">Connected to Battle Arena lobby...</div>
+          </div>
+          <form class="chat-form" id="chat-form">
+            <input
+              id="chat-input"
+              class="neon-input"
+              type="text"
+              maxlength="120"
+              placeholder="Send message to squad..."
+              style="padding: 10px 14px; font-size: 0.95rem;"
+              autocomplete="off"
+            />
+            <button class="btn btn-purple" type="submit" style="padding: 10px 16px; font-size: 0.8rem;">
+              Send
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/socket.js"></script>
+  <script src="/js/lobby.js"></script>
+</body>
+</html>

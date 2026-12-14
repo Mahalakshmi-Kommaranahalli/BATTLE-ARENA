@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BATTLE ARENA | Real-Time Multiplayer Combat</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <div class="cyber-bg"></div>
+  <div class="cyber-grid"></div>
+  <canvas id="bg-particles"></canvas>
+
+  <main class="page-shell">
+    <!-- Top Status Bar -->
+    <div class="top-bar">
+      <div class="status-pills">
+        <div class="pill" id="conn-pill">
+          <span class="pulse-dot offline" id="conn-dot"></span>
+          <span id="conn-text">Connecting...</span>
+        </div>
+        <div class="pill">
+          <span>Online Players:</span>
+          <strong id="online-count" style="color: var(--neon-blue)">--</strong>
+        </div>
+      </div>
+      <div class="status-pills">
+        <a href="#how-to-play" class="btn btn-outline" style="padding: 8px 14px; font-size: 0.78rem;">How to Play</a>
+        <a href="#leaderboard-section" class="btn btn-outline" style="padding: 8px 14px; font-size: 0.78rem;">Leaderboard</a>
+      </div>
+    </div>
+
+    <!-- Hero Logo -->
+    <header class="hero-header">
+      <span class="hero-badge">Real-Time 2D Cyber Combat</span>
+      <h1 class="logo-title">BATTLE ARENA</h1>
+      <p class="hero-subtitle">
+        Drop into a fast-paced 4-player neon arena. Outmaneuver rivals, seize tactical power-ups,
+        unleash signature abilities, and climb the global leaderboard.
+      </p>
+    </header>
+
+    <!-- Primary Entry Grid -->
+    <section class="main-grid">
+      <!-- Fighter Setup & Play Actions -->
+      <div class="panel panel-glow">
+        <h2 class="section-title"><span class="accent">//</span> Pilot Setup &amp; Quick Deploy</h2>
+
+        <label class="field-label" for="nickname-input">Callsign (2–16 characters)</label>
+        <input
+          id="nickname-input"
+          class="neon-input"
+          type="text"
+          maxlength="16"
+          placeholder="Enter your nickname..."
+          autocomplete="off"
+        />
+
+        <label class="field-label" style="margin-top: 18px;">Select Cyber Gladiator</label>
+        <div class="avatar-grid" id="avatar-grid">
+          <!-- Populated from /api/config -->
+        </div>
+
+        <div class="btn-row">
+          <button id="play-now-btn" class="btn btn-primary" type="button">
+            Play Now
+          </button>
+          <button id="create-room-btn" class="btn btn-purple" type="button">
+            Create Room
+          </button>
+        </div>
+        <p style="margin: 12px 0 0; font-size: 0.82rem; color: var(--text-muted);">
+          <strong>Play Now</strong> joins an open public match automatically. <strong>Create Room</strong> generates a private code for friends.
+        </p>
+      </div>
+
+      <!-- Join by Room Code -->
+      <div class="panel">
+        <h2 class="section-title"><span class="accent">//</span> Join Private Arena</h2>
+        <div class="join-box">
+          <p style="margin: 0; color: var(--text-muted); font-size: 0.92rem; line-height: 1.5;">
+            Have a 6-character invite code from a friend? Enter your callsign on the left, then paste the room code below to enter their lobby.
+          </p>
+
+          <div>
+            <label class="field-label" for="room-code-input">Room Code</label>
+            <input
+              id="room-code-input"
+              class="neon-input code-input"
+              type="text"
+              maxlength="6"
+              placeholder="A7X9K2"
+              autocomplete="off"
+            />
+          </div>
+
+          <button id="join-room-btn" class="btn btn-outline btn-full" type="button">
+            Join Room
+          </button>
+
+          <div class="divider">Arena Specs</div>
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; text-align: center;">
+            <div class="powerup-chip">
+              <strong style="color: var(--neon-blue)">Up to 4</strong>
+              Players / Room
+            </div>
+            <div class="powerup-chip">
+              <strong style="color: var(--neon-purple)">60 Hz</strong>
+              Server Sync
+            </div>
+            <div class="powerup-chip">
+              <strong style="color: var(--neon-green)">SQLite</strong>
+              Ranked Stats
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How to Play & Global Leaderboard -->
+    <section class="bottom-grid">
+      <div class="panel" id="how-to-play">
+        <h2 class="section-title"><span class="accent">//</span> How to Play</h2>
+        <div class="controls-list">
+          <div class="control-item">
+            <span>Move Character</span>
+            <span class="kbd">W A S D / Arrows</span>
+          </div>
+          <div class="control-item">
+            <span>Aim Weapon</span>
+            <span class="kbd">Mouse Cursor</span>
+          </div>
+          <div class="control-item">
+            <span>Fire Plasma Bolt</span>
+            <span class="kbd">Left Click</span>
+          </div>
+          <div class="control-item">
+            <span>Special Ability</span>
+            <span class="kbd">Spacebar</span>
+          </div>
+          <div class="control-item">
+            <span>Menu / Mute Audio</span>
+            <span class="kbd">Esc / M</span>
+          </div>
+        </div>
+
+        <div class="powerup-legend">
+          <div class="powerup-chip">
+            <strong style="color: var(--neon-green)">+35 HP</strong>
+            Med-Core
+          </div>
+          <div class="powerup-chip">
+            <strong style="color: var(--neon-blue)">+45% Speed</strong>
+            Hyper Boost
+          </div>
+          <div class="powerup-chip">
+            <strong style="color: var(--neon-amber)">+50 Shield</strong>
+            Aegis Orb
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" id="leaderboard-section">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px;">
+          <h2 class="section-title" style="margin: 0;"><span class="accent">//</span> Global Leaderboard</h2>
+          <button id="refresh-lb-btn" class="btn btn-outline" type="button" style="padding: 6px 12px; font-size: 0.74rem;">
+            Refresh
+          </button>
+        </div>
+
+        <div class="table-wrap">
+          <table class="leaderboard-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Pilot</th>
+                <th>Wins</th>
+                <th>Matches</th>
+                <th>Kills</th>
+                <th>Win %</th>
+                <th>Best</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-body">
+              <tr>
+                <td colspan="7" style="text-align: center; color: var(--text-muted); padding: 24px;">
+                  Loading leaderboard...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/socket.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>
